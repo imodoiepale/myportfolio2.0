@@ -12,13 +12,14 @@ The pages are static. Booking, visitor counts and the stats page use the small f
 
 ## Connect it
 
-Copy `.env.example` to `.env.local`, or add the same names in the Vercel project settings. Everything is optional.
+Copy `.env.example` to `.env.local`, or add the same names in the Vercel project settings. Everything is optional. Step by step: [docs/connect.md](docs/connect.md).
 
 | To get | Set | Without it |
 | --- | --- | --- |
 | Stats at `/admin` | `ADMIN_PASSWORD`, 12 characters or more | The page stays locked |
 | Visitor counts and saved call requests | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Online, nothing is counted. On your machine it uses `.data/` |
 | Calls in your Google Calendar, busy times hidden | `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GOOGLE_CALENDAR_ID` | Visitors send a request, by the site or WhatsApp |
+| A WhatsApp message to you for each call | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_TO` | Check `/admin`, or wait for visitors to message you |
 | A join link after booking | `MEETING_LINK` | You send one yourself |
 | Calendly instead of the built-in window | `VITE_CALENDLY_URL` | The built-in window is used |
 
