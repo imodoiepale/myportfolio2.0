@@ -1,0 +1,247 @@
+// All copy comes from the existing portfolio, the GitHub profile and portfolio.nsait.co.ke.
+const CASE = { label: 'See the NSAIT portfolio', href: 'https://portfolio.nsait.co.ke' }
+const img = (n) => `/work/${n}-portfolio-hero-v2.webp`
+
+export const PROJECTS = [
+  {
+    id: 'ongea', name: 'Ongea Pesa', tag: 'Fintech, voice AI', color: '#2fae66', img: img('ongea-pesa'),
+    line: 'Speak, and your money moves.',
+    problem: 'A mobile money payment can take 7 to 12 USSD steps, and one mistyped digit sends it to the wrong person.',
+    build: 'A voice-first platform for M-Pesa, bills, wallet transfers, chama collections and escrow. You say what you want, review it, then approve it with a PIN or passkey.',
+    does: ['Voice intent, then review, then secure routing', 'Reads bills, receipts and QR codes with Gemini vision', 'Passkey and PIN step-up on sensitive actions'],
+    stack: ['Next.js 16', 'ElevenLabs', 'Gemini', 'Supabase', 'n8n', 'IndexPay'],
+    metric: ['7 to 12', 'USSD steps replaced by one sentence'],
+    links: [{ label: 'Source on GitHub', href: 'https://github.com/imodoiepale/ongea-pesa' }, CASE],
+  },
+  {
+    id: 'chama', name: 'Chama Collection System', tag: 'Fintech, community savings', color: '#d9822b', img: img('chama'),
+    line: 'The merry-go-round, run by software.',
+    problem: 'Chama treasurers collect by hand and track payments in notebooks, so payouts run late and trust wears thin.',
+    build: 'Every member gets an M-Pesa prompt at the same moment. Payments match themselves to members, failed ones retry, and the pot rotates in the open.',
+    does: ['30 members prompted in under 15 seconds', 'Live pending, completed and failed status', 'Sequential, random, bidding or needs-based rotation'],
+    stack: ['Next.js 16', 'Supabase', 'IndexPay', 'M-Pesa STK'],
+    metric: ['30 in 15s', 'members prompted at once'],
+    links: [CASE],
+  },
+  {
+    id: 'escrow', name: 'Escrow Platform', tag: 'Fintech, secure transactions', color: '#5b8bb8', img: img('escrow'),
+    line: 'Money that waits until the promise is kept.',
+    problem: 'Buying from a stranger online means somebody has to go first.',
+    build: 'Funds sit in a locked vault until several parties sign, a time-lock expires or a milestone is met. Disputes have a built-in path, and it all runs over M-Pesa.',
+    does: ['2-of-3 and 3-of-5 multi-signature release', 'Time-locks and milestone payouts', 'Built-in dispute resolution'],
+    stack: ['Next.js 16', 'Supabase', 'IndexPay', 'M-Pesa B2C'],
+    metric: ['2 of 3', 'signatures needed to open the vault'],
+    links: [CASE],
+  },
+  {
+    id: 'monetrax', name: 'Monetrax', tag: 'Personal finance, Android', color: '#3f9c8f', img: img('monetrax'),
+    line: 'Your SMS inbox already knows your budget.',
+    problem: 'Every M-Pesa and bank message holds a transaction, buried in an inbox nobody rereads.',
+    build: 'An Android app that parses supported messages on the phone and turns them into dashboards, merchant insights, budgets and alerts.',
+    does: ['Extracts amount, merchant, balance and category', 'Transactions stored locally on the phone', 'Password-protected PDF and Excel exports'],
+    stack: ['Android', 'On-device parsing', 'M-Pesa SMS'],
+    metric: ['On device', 'where your transactions stay'],
+    links: [CASE],
+  },
+  {
+    id: 'kra', name: 'KRA Tools Platform', tag: 'Enterprise SaaS, tax compliance', color: '#c8452f', img: img('kra-tools'),
+    line: 'Twenty workers that never sleep.',
+    problem: 'Accountants key tax data by hand into a portal with no bulk operations and no API.',
+    build: 'A multi-tenant platform where 20 parallel workers check credentials, pull certificates and extract data across whole client portfolios.',
+    does: ['Validates 1,000+ companies in bulk', 'Retries failures with exponential backoff', 'Reads tax documents with Gemini'],
+    stack: ['Next.js 15', 'Supabase', 'Playwright', 'Gemini'],
+    metric: ['20x', 'faster processing'],
+    links: [CASE],
+  },
+  {
+    id: 'nunge', name: 'Nunge Returns', tag: 'Fintech, tax automation', color: '#e0a526', img: img('nunge-returns'),
+    line: 'A nil return in 30 seconds.',
+    problem: 'Filing a nil return takes about 30 minutes and more than 12 steps, even for students with no income.',
+    build: 'Enter your PIN, and browser automation files on KRA iTax for you, then hands back the receipt as a PDF.',
+    does: ['Files for individuals and companies', 'Live step-by-step progress', 'M-Pesa payment and instant receipt'],
+    stack: ['Next.js 16', 'React 19', 'Playwright', 'Supabase'],
+    metric: ['18,096+', 'Kenyans have used it'],
+    links: [{ label: 'Open the live site', href: 'https://nunge-returns.vercel.app' }, CASE],
+  },
+  {
+    id: 'lands', name: 'Ministry of Lands Intelligence', tag: 'Government, data analytics', color: '#7f9a3c', img: img('ministry-lands'),
+    line: 'Land payments you can finally see.',
+    problem: 'Settlement payment records sat in legacy systems, scattered across schemes and counties.',
+    build: 'Automated extraction runs around the clock and feeds a dashboard officials can filter by county, scheme and date.',
+    does: ['Five years of history imported', '50,000+ records per extraction cycle', 'Full audit trail of every run'],
+    stack: ['Next.js', 'Playwright', 'Supabase', 'Railway'],
+    metric: ['50,000+', 'records per extraction cycle'],
+    links: [CASE],
+  },
+  {
+    id: 'tender', name: 'Tender Master Kenya', tag: 'Enterprise, procurement', color: '#a8552f', img: img('tender-master'),
+    line: 'Bids that arrive complete.',
+    problem: 'One tender application can eat 40 hours, and a single missing document sinks it.',
+    build: 'It reads the tender, reads your company documents, scores the match and pre-fills a compliant bid.',
+    does: ['Extracts from 13 document types', 'Compatibility score before you invest time', 'Two extraction engines with automatic fallback'],
+    stack: ['Gemini', 'n8n', 'Supabase'],
+    metric: ['13', 'document types understood'],
+    links: [CASE],
+  },
+  {
+    id: 'swara', name: 'Swara', tag: 'Conservation, voice AI', color: '#c98d4b', img: img('swara'),
+    line: 'A voice for Ol Pejeta Conservancy.',
+    problem: 'Visitors met forms and office hours when all they wanted was to plan a day with wildlife.',
+    build: 'A voice assistant that answers questions about the animals, helps plan the visit and books it in natural conversation, day or night.',
+    does: ['Books visits by voice', 'Answers wildlife and conservation questions', 'Sends email confirmations automatically'],
+    stack: ['VAPI', 'Voice AI', 'Web'],
+    metric: ['24/7', 'visitor support'],
+    links: [CASE],
+  },
+  {
+    id: 'kiva', name: 'Kiva Insurance Voice Agent', tag: 'InsurTech, voice AI', color: '#8a6fb0', img: img('kiva-insurance'),
+    line: 'Insurance, by conversation.',
+    problem: 'Buying cover is complicated, and policies lapse because renewing them is too.',
+    build: 'A voice agent that explains products, quotes, sells and renews policies in one natural conversation.',
+    does: ['Quote and purchase by voice', 'Expiry reminders before a policy lapses', 'Customer service at any hour'],
+    stack: ['ElevenLabs ConvAI', 'Node.js', 'Python'],
+    metric: ['1 call', 'from question to policy'],
+    links: [CASE],
+  },
+  {
+    id: 'pinq', name: 'AI in Mind the Gap', tag: 'AI platform, conversational', color: '#d1567a', img: img('ai-mind-gap'),
+    line: 'A bridge between generations.',
+    problem: 'Different generations live on different platforms and rarely hear each other out.',
+    build: 'PINQ, an AI panelist, joins live discussions and adapts to who is speaking so that both sides stay in the conversation.',
+    does: ['Full voice conversations', 'Adapts to age group and context', 'Works for live panels and remote guests'],
+    stack: ['ElevenLabs ConvAI', 'Web'],
+    metric: ['PINQ', 'the AI panelist in the room'],
+    links: [CASE],
+  },
+  {
+    id: 'meetings', name: 'Intelligent Meetings', tag: 'AI, productivity', color: '#4d86c6', img: img('intelligent-meetings'),
+    line: 'Walk in prepared. Walk out with actions.',
+    problem: 'Meetings lose time at both ends: nobody prepared, and nobody wrote down what was agreed.',
+    build: 'Smart scheduling and reminders before the meeting, then capture, transcription and AI-written action items after it.',
+    does: ['Scheduling with automated reminders', 'Context-aware preparation', 'Transcripts turned into action items'],
+    stack: ['AI transcription', 'Automation'],
+    metric: ['Before + after', 'both ends of the meeting covered'],
+    links: [CASE],
+  },
+  {
+    id: 'sentinel', name: 'Smart School Sentinel', tag: 'EdTech, AI safety', color: '#2f7fb8', img: img('smart-school-sentinel'),
+    line: "Don't hunt for problems. The AI assigns them.",
+    problem: 'Schools find out about an unauthorised exit long after it has happened.',
+    build: 'Face recognition attendance, live location signals and anomaly checks every two minutes, with the urgent alerts first and guardians told right away.',
+    does: ['Attendance across 15+ event types', 'Anomaly detection every 2 minutes', 'Guardian alerts by SMS, email and app'],
+    stack: ['Next.js 16', 'React 19', 'Supabase Realtime'],
+    metric: ['2 min', 'between anomaly checks'],
+    links: [CASE],
+  },
+  {
+    id: 'events', name: 'Smart Events', tag: 'Access control, IoT', color: '#d0632e', img: img('smart-events'),
+    line: 'One ticket, one person, one entry.',
+    problem: 'A copied ticket looks exactly like a real one at a busy gate.',
+    build: 'Event access control that takes in gate scans as they happen and flags the ones that do not add up.',
+    does: ['Real-time check-ins', 'Fraud detection on entry', 'MQTT ingestion straight from the gate'],
+    stack: ['TypeScript', 'MQTT', 'IoT'],
+    metric: ['Real time', 'from gate to dashboard'],
+    links: [CASE],
+  },
+  {
+    id: 'status', name: 'StatusSync', tag: 'SaaS, AI-powered', color: '#33a35c', img: img('statussync'),
+    line: 'Every WhatsApp status, on schedule.',
+    problem: 'Marketing teams post the same updates by hand, account after account.',
+    build: 'Plan statuses weeks ahead, let Gemini draft the captions, and publish across many accounts from one dashboard.',
+    does: ['Schedules text, image and video posts', 'Captions drafted by Gemini', 'Retries failed posts automatically'],
+    stack: ['Next.js', 'Gemini 2.5 Flash', 'Supabase', 'Evolution API'],
+    metric: ['Many to one', 'accounts on a single dashboard'],
+    links: [CASE],
+  },
+  {
+    id: 'efns', name: 'E-FNS Immigration', tag: 'Enterprise, automation', color: '#3b6ea5', img: img('efns-immigration'),
+    line: 'The permit portal, watched all day.',
+    problem: 'Staff spent 4 to 6 hours a day checking seven application categories by hand.',
+    build: 'Automation reads the portal around the clock and sends a WhatsApp alert within seconds of a change.',
+    does: ['Watches 7 categories in parallel', 'Five layers of duplicate prevention', 'Complete audit trail'],
+    stack: ['Playwright', 'Supabase', 'WhatsApp'],
+    metric: ['40x', 'faster than manual checks'],
+    links: [CASE],
+  },
+  {
+    id: 'meridian', name: 'Meridian', tag: 'Global investment, agentic AI', color: '#c9a24a', img: img('meridian'),
+    line: 'Go global. Land ready.',
+    problem: 'An investor entering Kenya faces a separate portal for immigration, registration, licensing, tax and hiring.',
+    build: 'An investor operating system. An AI agent plans the sequence, then browser automation carries it out: land, launch, live.',
+    does: ['Permit and company registration workflows', 'Licensing roadmaps by sector and county', 'One command center for documents and tasks'],
+    stack: ['Vue 3', 'D3', 'Flask', 'Playwright', 'Supabase', 'Qdrant'],
+    metric: ['Land, launch, live', 'three phases, one roadmap'],
+    links: [CASE],
+  },
+]
+
+export const REPOS = [
+  ['ucm-control-kit', 'Audit, repair and voice-control Grandstream phone systems from any AI agent.'],
+  ['crossbrain', 'One brain for every coding agent, synced across tools.'],
+  ['it-sentinel', 'IT estate monitoring and alerting for small ops teams.'],
+  ['ihate-pdf', 'A local-first PDF studio. Everything stays on your machine.'],
+  ['cheque-extractor', 'Reads cheques into structured, reconcilable data.'],
+  ['kra-audit-extractor', 'Automated extraction of KRA audit and compliance records.'],
+  ['app-store-rejection-audit', 'Checks an app against rejection patterns before you submit.'],
+  ['smart-school-attendance-system', 'Biometric and IoT attendance over MQTT.'],
+  ['ongea-os-gemma', 'On-device Gemma experiments for a voice OS.'],
+  ['unleashed-loop.dev-skill', 'An agent skill for autonomous build loops.'],
+]
+
+export const EARLIER = [
+  ['Grainhub Ltd', 'https://grainhub-ltd.web.app/'], ['Meeplan Ltd', 'https://meeplan.vercel.app'],
+  ['Tahillah Preparatory', 'https://tahillahpreparatory.vercel.app/'], ['Beta Own Your Life', 'https://betaownyourlyf.web.app/'],
+  ['Arnold Njogu', 'https://arnold-njogu.web.app/'], ['Mike Epale', 'https://mikeepale.web.app/'],
+  ['M-Pesa STK Push', 'https://mpesa-stk-intergration.vercel.app/'],
+]
+
+export const ABOUT = {
+  lead: 'Technology should make difficult things feel simple.',
+  body: [
+    "I'm James Imodoi Epale, a Nairobi-based technology builder and co-founder and CTO of NSAIT, the Nairobi Space of Artificial Intelligence Tools.",
+    'I spend most of my time turning messy real-world problems into systems people can actually use: conversational financial products, enterprise automation, dashboards, operational tools and AI agents.',
+    'The work is aimed at African realities: mobile-first users, fragmented infrastructure, and digital economies growing faster than the tools around them.',
+  ],
+  facts: [['Studied', 'Software Development, KCA University'], ['Based in', 'Nairobi, Kenya'], ['Right now', 'Available for select projects']],
+  ships: [
+    ['AI systems and agents', 'Voice agents, copilots, RAG systems, autonomous workflows.'],
+    ['Digital products', 'Fintech, SaaS, mobile apps and dashboards.'],
+    ['Business automation', 'Operations, integrations and document processing.'],
+    ['Product and business development', 'Taking a problem all the way to a deployable product.'],
+  ],
+}
+
+export const SOCIAL = [
+  ['Email', 'mailto:ijepale@gmail.com?subject=Let%27s%20build%20something%20useful', 'ijepale@gmail.com'],
+  ['WhatsApp', 'https://wa.me/254743854888', '+254 743 854 888'],
+  ['LinkedIn', 'https://www.linkedin.com/in/jamesepale/', 'jamesepale'],
+  ['GitHub', 'https://github.com/imodoiepale', 'imodoiepale'],
+  ['X', 'https://x.com/boi_jimi', '@boi_jimi'],
+  ['Instagram', 'https://instagram.com/epale_dev', '@epale_dev'],
+  ['TikTok', 'https://www.tiktok.com/@b0ijimi', '@b0ijimi'],
+]
+
+export const ENGINE_STAGES = [
+  ['Fan', 'Listen', 'Take in the whole messy problem, at volume.'],
+  ['Compressor', 'Shape', 'Squeeze it down to the one thing that matters.'],
+  ['Combustor', 'Ignite', 'Add the AI, exactly where it creates heat.'],
+  ['Turbine', 'Automate', 'Let the output drive the next cycle.'],
+  ['Nozzle', 'Ship', 'Everything leaves as thrust.'],
+]
+
+// Everything James does, not one job title.
+export const TITLES = ['AI solutions architect', 'Forward deployed engineer', 'Product builder', 'Business development', 'AI researcher', 'Cybersecurity expert', 'AI red teamer', 'Software engineer', 'Self-healing systems', 'Automation and voice AI', 'Co-founder and CTO, NSAIT']
+export const ROLES = [
+  { id: 'architect', name: 'AI solutions architect', color: '#4f9fe0', line: 'The right model is the easy part.', body: 'I draw the whole system before anyone writes a prompt: where the data lives, what the model may decide, which agent does the work, and what the person actually sees.', how: ['Voice agents, copilots and RAG systems', 'Orchestration across several agents', 'Guardrails where money or safety is involved'], proof: ['ongea', 'meridian', 'swara'] },
+  { id: 'deployed', name: 'Forward deployed engineer', color: '#d0632e', line: 'I go where the problem lives.', body: 'I would rather sit with the team that has the problem than read a brief about it. I land with a small kit, connect to what they already run, and leave something working behind.', how: ['Learn the workflow on site', 'Integrate with the systems already there', 'Ship to real users, then tighten it'], proof: ['lands', 'kiva', 'sentinel', 'efns'] },
+  { id: 'healing', name: 'Self-healing systems', color: '#2fae66', line: 'It notices before you do.', body: 'Good operations software notices its own faults. I build systems that watch themselves, work out what went wrong, repair what they safely can and tell a human about the rest.', how: ['Watch: health checks and anomaly signals', 'Repair: retries, restarts and guided fixes', 'Report: a clear note to a person every time'], proof: ['status', 'kra'], links: [['ucm-control-kit', 'https://github.com/imodoiepale/ucm-control-kit'], ['it-sentinel', 'https://github.com/imodoiepale/it-sentinel']] },
+  { id: 'product', name: 'Product builder', color: '#e9b13c', line: 'From sketch to something you can hold.', body: 'Fintech, SaaS, mobile apps and dashboards. I like the whole arc, from the first rough idea to the version a stranger can use without being told how.', how: ['Shape the smallest useful version', 'Design, build and launch it', 'Watch how people use it and print the next layer'], proof: ['monetrax', 'nunge', 'pinq'] },
+  { id: 'engineer', name: 'Software engineer', color: '#8a6fb0', line: 'It has to work on a Tuesday.', body: 'Behind every demo is plain engineering: databases, queues, integrations, tests and version control. 139 public repositories on GitHub is where a lot of it grows.', how: ['TypeScript, Next.js and Python', 'Supabase and PostgreSQL', 'Playwright automation and M-Pesa integrations'], proof: ['kra', 'escrow', 'events'], links: [['GitHub', 'https://github.com/imodoiepale']] },
+  { id: 'bizdev', name: 'Business development', color: '#d0432a', line: 'A product nobody buys is a hobby.', body: 'I work on the commercial side too: finding the problem worth paying for, shaping the offer, and turning it into a product and a partnership that can grow.', how: ['Turn a problem into an offer', 'Commercial strategy alongside the build', 'Partnerships through NSAIT'], proof: ['chama', 'tender', 'meridian'] },
+  { id: 'research', name: 'AI researcher', color: '#3aa6a0', line: 'Change one thing. Measure it.', body: 'I train small models, fine-tune bigger ones and keep notes on what moved the number. The Lab next door runs a real neural network in your browser: build it, train it and teach it something new.', how: ['Pick a question a number can answer', 'Train, fine-tune and compare', 'Keep what holds up on data it has never seen'], proof: ['ongea', 'swara', 'meetings'], world: ['lab', 'Train a model in the Lab'], links: [['ongea-os-gemma', 'https://github.com/imodoiepale/ongea-os-gemma'], ['crossbrain', 'https://github.com/imodoiepale/crossbrain']] },
+  { id: 'redteam', name: 'AI red teamer', color: '#e0452f', line: 'I break it before they do.', body: 'I attack AI systems on purpose: adversarial inputs, prompt injection, data leaks and tools used in ways nobody planned. Then I help close the holes and attack again.', how: ['Map what the system can reach', 'Attack inputs, prompts and tools', 'Fix, retest and write it down'], proof: ['kiva', 'ongea', 'lands'], world: ['range', 'Attack a live model'] },
+  { id: 'security', name: 'Cybersecurity expert', color: '#3f74d8', line: 'Lock the door. Then check the window.', body: 'Payments, tax records and school gates are not places for guesswork. I design for least access, strong sign-in and logs that say what happened, and I keep watching after launch.', how: ['Least access by default', 'Passkeys and step-up checks before money moves', 'Monitoring that raises its hand early'], proof: ['escrow', 'sentinel', 'kra'], world: ['range', 'Enter the Range'], links: [['it-sentinel', 'https://github.com/imodoiepale/it-sentinel']] },
+]
+export const NUMBERS = [['17+', 'AI and digital products in the NSAIT portfolio'], ['18K+', 'Kenyans served by one tax automation platform'], ['40x', 'faster processing in an immigration workflow'], ['139', 'public repositories on GitHub']]
+export const LABS = ['openai', 'anthropic', 'google-deepmind', 'meta', 'mistral', 'microsoft', 'nvidia', 'hugging-face', 'elevenlabs', 'perplexity', 'deepseek', 'xai', 'cohere', 'stability-ai', 'amazon-aws']
+export const GALLERY = ['grainhub', 'meeplan', 'tahilah', 'beta', 'njogu', 'mike', 'stk'].map((n) => `/old/${n}.jpg`)
