@@ -12,45 +12,38 @@ The parts work separately, so you can stop after any step.
 
 ## 2. Google Calendar
 
-1. In [Google Cloud](https://console.cloud.google.com), create a project and turn on the **Google Calendar API**.
-2. Under IAM & Admin > Service Accounts, create an account named `portfolio-bookings`. It needs no roles.
-3. Open it, then Keys > Add key > JSON. A file downloads. Treat it like a password.
-4. In Google Calendar, open your calendar's settings, share it with the service account's email address, and choose **Make changes to events**.
-5. Add these values:
-   - `GOOGLE_CLIENT_EMAIL`: `client_email` from the file
-   - `GOOGLE_PRIVATE_KEY`: `private_key` from the file, including the BEGIN and END lines
-   - `GOOGLE_CALENDAR_ID`: your calendar's ID, from Integrate calendar in its settings. For your main calendar this is your Gmail address.
+There is no secret key. Vercel signs a short-lived pass for the live site, and Google accepts only that pass.
+
+1. In [Google Cloud](https://console.cloud.google.com), create a project and turn on the Google Calendar, IAM, IAM Service Account Credentials and Security Token Service APIs.
+2. Under IAM & Admin > Service Accounts, create an account. It needs no roles and no key.
+3. Under Workload Identity Federation, create a pool with an OpenID Connect provider:
+   - Issuer: `https://oidc.vercel.com/TEAM`
+   - Allowed audience: `https://vercel.com/TEAM`
+   - Mapping: `google.subject` = `assertion.sub`
+   - Condition: `assertion.sub == 'owner:TEAM:project:PROJECT:environment:production'`
+4. On the service account, give the role **Workload Identity User** to `principal://iam.googleapis.com/projects/NUMBER/locations/global/workloadIdentityPools/POOL/subject/owner:TEAM:project:PROJECT:environment:production`.
+5. In Google Calendar, share your calendar with the service account's email address and choose **Make changes (see private events as free/busy)**.
+6. Add these values:
+   - `GOOGLE_CLIENT_EMAIL`: the service account's email address
+   - `GOOGLE_PROVIDER`: `projects/NUMBER/locations/global/workloadIdentityPools/POOL/providers/PROVIDER`
+   - `GOOGLE_CALENDAR_ID`: your calendar's ID, from Integrate calendar in its settings
    - `MEETING_LINK`: optional, your own Meet or Zoom room
 
-Busy times then disappear from the booking window, and each call lands in your calendar.
+Busy times then disappear from the booking window, and each call lands in your calendar. Previews and your own machine cannot reach the calendar.
 
 ## 3. WhatsApp message for each call
 
-This uses Meta's official service. Meta's screens change, so names may differ slightly.
+This uses [Evolution API](https://github.com/EvolutionAPI/evolution-api) on your own server.
 
-1. At [Meta for Developers](https://developers.facebook.com/apps), create an app with the use case **Connect with customers through WhatsApp**.
-2. On its API Setup page, choose the number messages are sent from. It must not be your own number, because it messages you. Add your own number as a recipient, then copy the **Phone number ID**, not the phone number.
-3. In WhatsApp Manager, create a template named `new_call`, category **Utility**, language **English**, with this text:
+1. Give the server a web address with https. Without https the site will not send to it.
+2. Create an instance and scan its QR code with the phone that sends the messages. A second number is best: a message to yourself may arrive without a sound.
+3. Add these values:
+   - `EVOLUTION_URL`: the server's address, for example `https://whatsapp.example.com`
+   - `EVOLUTION_INSTANCE`: the instance's name
+   - `EVOLUTION_KEY`: that instance's own key, not the server's main key
+   - `WHATSAPP_TO`: the number that gets the messages, with the country code, digits only
 
-       New call request from your portfolio.
-
-       Call: {{1}}
-       Name: {{2}}
-       When: {{3}}
-       Email: {{4}}
-       About: {{5}}
-       Status: {{6}}
-
-       See every call on your dashboard.
-
-   Meta asks for a sample of each value. Wait until the template is approved.
-4. In Business Settings > System users, create one, give it your app and WhatsApp account, and generate a token with `whatsapp_business_messaging`. If you pick an expiry date, messages stop on that day until you replace the token.
-5. Add these values:
-   - `WHATSAPP_TOKEN`: the token
-   - `WHATSAPP_PHONE_ID`: the Phone number ID
-   - `WHATSAPP_TO`: your own number with the country code, digits only
-
-Meta may charge for each message. Check its current price for Kenya before you add a payment method.
+Evolution API is not an official WhatsApp product, so WhatsApp can disconnect or block the sending number. Scan the QR code again if messages stop.
 
 If a message fails, the booking is still saved when step 1 or 2 is connected, and the dashboard shows "WhatsApp message failed".
 
