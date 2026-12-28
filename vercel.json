@@ -3,7 +3,11 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "functions": { "api/*.js": { "maxDuration": 30 } },
+  "functions": {
+    "api/summary.js": { "maxDuration": 60, "experimentalTriggers": [{ "type": "schedule/v1beta" }] },
+    "api/*.js": { "maxDuration": 30 }
+  },
+  "schedules": { "morning-summary": { "schedule": "0 7 * * *", "timezone": "Africa/Nairobi", "function": "api/summary" } },
   "rewrites": [{ "source": "/admin", "destination": "/admin.html" }],
   "headers": [
     {

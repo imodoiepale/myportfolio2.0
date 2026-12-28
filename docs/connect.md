@@ -45,6 +45,8 @@ This uses [Evolution API](https://github.com/EvolutionAPI/evolution-api) on your
 
 Evolution API is not an official WhatsApp product, so WhatsApp can disconnect or block the sending number. Scan the QR code again if messages stop.
 
+With storage connected too, a summary of the day before arrives each morning between 7:00 and 7:15 in Nairobi. Quiet days are included, so a missing message means something is wrong. It names well-known sites only; the dashboard has the full list of where people came from.
+
 If a message fails, the booking is still saved when step 1 or 2 is connected, and the dashboard shows "WhatsApp message failed".
 
 ## Check it
