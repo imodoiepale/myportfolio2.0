@@ -18,12 +18,12 @@ Copy `.env.example` to `.env.local`, or add the same names in the Vercel project
 | --- | --- | --- |
 | Stats at `/admin` | `ADMIN_PASSWORD`, 12 characters or more | The page stays locked |
 | Visitor counts and saved call requests | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Online, nothing is counted. On your machine it uses `.data/` |
-| Calls in your Google Calendar, busy times hidden | `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GOOGLE_CALENDAR_ID` | Visitors send a request, by the site or WhatsApp |
-| A WhatsApp message to you for each call | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_TO` | Check `/admin`, or wait for visitors to message you |
+| Calls in your Google Calendar, busy times hidden | `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PROVIDER`, `GOOGLE_CALENDAR_ID` | Visitors send a request, by the site or WhatsApp |
+| A WhatsApp message to you for each call | `EVOLUTION_URL`, `EVOLUTION_INSTANCE`, `EVOLUTION_KEY`, `WHATSAPP_TO` | Check `/admin`, or wait for visitors to message you |
 | A join link after booking | `MEETING_LINK` | You send one yourself |
 | Calendly instead of the built-in window | `VITE_CALENDLY_URL` | The built-in window is used |
 
-For Google Calendar: create a service account in Google Cloud, turn on the Calendar API, then share your calendar with the account's email and let it make changes to events. Call lengths and hours are in `lib/hours.js` (weekdays, 9 to 5 in Nairobi).
+Google Calendar uses no secret key: Google trusts the live Vercel project directly. Call lengths and hours are in `lib/hours.js` (weekdays, 9 to 5 in Nairobi).
 
 Visitor counting keeps daily totals only: no cookies, no names, no addresses. Browsers that ask not to be tracked are not counted, and neither are you while signed in to `/admin`. Names and emails are kept only for people who ask for a call, for the latest 200 calls.
 
