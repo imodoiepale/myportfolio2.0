@@ -20,13 +20,16 @@ Copy `.env.example` to `.env.local`, or add the same names in the Vercel project
 | Visitor counts and saved call requests | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Online, nothing is counted. On your machine it uses `.data/` |
 | Calls in your Google Calendar, busy times hidden | `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PROVIDER`, `GOOGLE_CALENDAR_ID` | Visitors send a request, by the site or WhatsApp |
 | A WhatsApp message to you for each call | `EVOLUTION_URL`, `EVOLUTION_INSTANCE`, `EVOLUTION_KEY`, `WHATSAPP_TO` | Check `/admin`, or wait for visitors to message you |
+| A confirmation from your number to visitors who leave theirs | the same four values | Visitors see the details on the page only |
 | Yesterday's numbers on WhatsApp each morning, about 7:00 in Nairobi | the WhatsApp and storage values above | Look at `/admin` |
 | A join link after booking | `MEETING_LINK` | You send one yourself |
 | Calendly instead of the built-in window | `VITE_CALENDLY_URL` | The built-in window is used |
 
-Google Calendar uses no secret key: Google trusts the live Vercel project directly. Call lengths and hours are in `lib/hours.js` (weekdays, 9 to 5 in Nairobi).
+Google Calendar uses no secret key: Google trusts the live Vercel project directly. Call lengths and hours are in `lib/hours.js` (weekdays, 9 to 5 in Nairobi, up to 60 days ahead, at least 4 hours from now). The booking calendar only offers times that are free in the calendar, looks again every minute while it is open, and the server checks once more before it books. Delete or move a call in Google Calendar and its time is free again within a few minutes.
 
-Visitor counting keeps daily totals only: no cookies, no names, no addresses. Every request for the front page is added to a daily total, with known bots and link previews kept apart; nothing about who asked is saved. Browsers that ask not to be tracked appear only in that total. While you are signed in to `/admin` your own visits are left out, though opening the site from a link on another site still adds one to that total. Names and emails are kept only for people who ask for a call, for the latest 200 calls.
+The booking screen also has its own page to share: `/book`, or `/book?kind=hello`, `project` or `deep`.
+
+Visitor counting keeps daily totals only: no cookies, no names, no addresses. Every request for the front page or the booking page is added to a daily total, with known bots and link previews kept apart; nothing about who asked is saved. Browsers that ask not to be tracked appear only in that total. While you are signed in to `/admin` your own visits are left out, though opening the site from a link on another site still adds one to that total. Names, emails and WhatsApp numbers are kept only for people who ask for a call. The dashboard keeps the latest 200 calls; the same details stay in the calendar event and the WhatsApp message until James deletes them.
 
 ## Change it
 
@@ -44,7 +47,7 @@ Visitor counting keeps daily totals only: no cookies, no names, no addresses. Ev
 | Landmarks | `src/landmarks.js`, facts in `src/places.js` |
 | What James says and how he answers | `src/talk.js`, `src/ask.js` |
 | Billboard artwork | `src/art.js` |
-| Booking window | `src/book.js`, `api/book.js`, `api/slots.js` |
+| Booking window and page | `src/book.js`, `src/book.css`, `book.html`, `api/book.js`, `api/slots.js` |
 | Stats page | `src/admin.js`, `api/stats.js`, `api/track.js` |
 | Page requests and bots | `middleware.js`, `lib/hits.js` |
 | Morning summary | `lib/summary.js`, `api/summary.js`, its time in `vercel.json` |
