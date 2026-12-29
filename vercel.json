@@ -8,7 +8,7 @@
     "api/*.js": { "maxDuration": 30 }
   },
   "schedules": { "morning-summary": { "schedule": "0 7 * * *", "timezone": "Africa/Nairobi", "function": "api/summary" } },
-  "rewrites": [{ "source": "/admin", "destination": "/admin.html" }],
+  "rewrites": [{ "source": "/admin", "destination": "/admin.html" }, { "source": "/book", "destination": "/book.html" }, { "source": "/book/", "destination": "/book.html" }],
   "headers": [
     {
       "source": "/(.*)",

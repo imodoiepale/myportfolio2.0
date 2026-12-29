@@ -29,7 +29,7 @@ There is no secret key. Vercel signs a short-lived pass for the live site, and G
    - `GOOGLE_CALENDAR_ID`: your calendar's ID, from Integrate calendar in its settings
    - `MEETING_LINK`: optional, your own Meet or Zoom room
 
-Busy times then disappear from the booking window, and each call lands in your calendar. Previews and your own machine cannot reach the calendar.
+Busy times then disappear from the booking calendar, and each call lands in your calendar. Previews and your own machine cannot reach the calendar.
 
 ## 3. WhatsApp message for each call
 
@@ -46,6 +46,8 @@ This uses [Evolution API](https://github.com/EvolutionAPI/evolution-api) on your
 Evolution API is not an official WhatsApp product, so WhatsApp can disconnect or block the sending number. Scan the QR code again if messages stop.
 
 With storage connected too, a summary of the day before arrives each morning between 7:00 and 7:15 in Nairobi. Quiet days are included, so a missing message means something is wrong. It names well-known sites only; the dashboard has the full list of where people came from.
+
+Visitors who leave a WhatsApp number get a confirmation from your number: the time, the length and how to change it. It is always the same message, with nothing the visitor wrote in it, and one number gets at most two a day.
 
 If a message fails, the booking is still saved when step 1 or 2 is connected, and the dashboard shows "WhatsApp message failed".
 
